@@ -382,7 +382,7 @@ class SheetComposer:
             5: [4],       # integration depends on temperature check
             6: [4],       # play runs beside integration
             # Inspect reviews the INTEGRATED state, so it waits for
-            # Integration (Pallas field, GH #462): dispatched together, the
+            # Integration (field report, GH #462): dispatched together, the
             # inspection artifact was written before the merge it judged.
             7: [5],
             8: [5, 6, 7],  # AAR depends on all of phase 2

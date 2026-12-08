@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -19,7 +20,11 @@ from marianne_compiler.portable_paths import (
 )
 
 runner = CliRunner()
-REAL_AGENTS = Path("/home/emzinox/Projects/AGENTS/agents")
+# The persistent-agent tree and a recorded route inventory live outside this
+# repository; point these variables at them to run the tests that need them.
+REAL_AGENTS = Path(
+    os.environ.get("MARIANNE_AGENTS_CORPUS", "~/Projects/AGENTS/agents")
+).expanduser()
 
 
 @pytest.fixture()
@@ -194,11 +199,8 @@ def test_bound_harper_has_no_absolute_home_and_passes_v004(
     _inventory(inventory)
     # Harper's recorded phases need more than the one-profile fixture offers;
     # bind the real score against the real phase requirements instead.
-    real_inventory = Path(
-        "/home/emzinox/Projects/SCORES/candidate-advantage/restart-20261106/"
-        "live-builder-route-inventory-20261116.yaml"
-    )
-    if not real_inventory.is_file():
+    real_inventory = Path(os.environ.get("MARIANNE_ROUTE_INVENTORY", "/nonexistent"))
+    if not real_inventory.is_file() or not REAL_AGENTS.is_dir():
         pytest.skip("route inventory fixture absent")
     task = tmp_path / "t.md"
     task.write_text("do it\n")
@@ -212,7 +214,7 @@ def test_bound_harper_has_no_absolute_home_and_passes_v004(
     assert result.exit_code == 0, result.output
     out = runs / "harper-p-20261116" / "targeted-work-harper-p-20261116.yaml"
     text = out.read_text()
-    assert "/home/emzi" not in text
+    assert str(Path.home()) not in text
     config = JobConfig.from_yaml(out)
     issues = AbsoluteHomePathCheck().check(config, out, text)
     assert issues == []

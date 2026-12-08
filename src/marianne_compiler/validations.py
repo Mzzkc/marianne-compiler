@@ -716,7 +716,7 @@ PY"""
         # A t+0 skeleton (the agent writes the section labels first so a
         # crash leaves evidence) satisfies every check above. A retry that
         # completes without rewriting the artifact then passes on no work
-        # (Pallas, GH #461). The artifact must carry no placeholder state.
+        # (field report, GH #461). The artifact must carry no placeholder state.
         validations.append({
             "type": "command_succeeds",
             "command": (

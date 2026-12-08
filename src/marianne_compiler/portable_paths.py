@@ -10,8 +10,8 @@ The conductor reads paths two different ways, so there are two target forms:
   (bare word). A single-quoted or heredoc occurrence cannot be rewritten safely
   and is left alone and reported.
 
-A home directory is often reached through a symlinked alias (``/home/emzi`` ->
-``/home/emzinox``), so aliases are discovered from the score text itself: any
+A home directory is often reached through a symlinked alias (``/home/alice`` ->
+``/home/alice-real``), so aliases are discovered from the score text itself: any
 ``/home/<name>`` that resolves to the real home counts as the home.
 
 The agents tree is rewritten first, to the canonical public root
